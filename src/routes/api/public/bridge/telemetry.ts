@@ -84,9 +84,10 @@ export const Route = createFileRoute("/api/public/bridge/telemetry")({
 
     // Closed trades: upsert new (unique by ticket)
     if (payload.closed_trades && payload.closed_trades.length) {
-      await s.from("closed_trades").upsert(payload.closed_trades.map((t) => ({
-        trading_account_id: account_id, ...t,
-      })), { onConflict: "trading_account_id,ticket", ignoreDuplicates: true });
+      await s.from("closed_trades").upsert(payload.closed_trades.map((t) => {
+        const { current_profit: _cp, ...rest } = t;
+        return { trading_account_id: account_id, ...rest };
+      }), { onConflict: "trading_account_id,ticket", ignoreDuplicates: true });
     }
 
     // Logs
