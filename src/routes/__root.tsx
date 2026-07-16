@@ -77,14 +77,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Prime Chopper — MT4/MT5 Robot Command Center" },
+      { name: "description", content: "Prime Chopper is a premium fintech dashboard for monitoring and controlling your MetaTrader 4/5 Expert Advisor running on a Windows VPS." },
+      { name: "author", content: "Prime Chopper" },
+      { property: "og:title", content: "Prime Chopper — MT4/MT5 Robot Command Center" },
+      { property: "og:description", content: "Monitor and control your MetaTrader Expert Advisor from a secure, real-time dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -102,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <HeadContent />
       </head>

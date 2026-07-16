@@ -9,38 +9,297 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedTradesRouteImport } from './routes/_authenticated/trades'
+import { Route as AuthenticatedRobotRouteImport } from './routes/_authenticated/robot'
+import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
+import { Route as AuthenticatedLogsRouteImport } from './routes/_authenticated/logs'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAccountsRouteImport } from './routes/_authenticated/accounts'
+import { Route as AuthenticatedTradesIndexRouteImport } from './routes/_authenticated/trades.index'
+import { Route as AuthenticatedTradesOpenRouteImport } from './routes/_authenticated/trades.open'
+import { Route as AuthenticatedTradesHistoryRouteImport } from './routes/_authenticated/trades.history'
+import { Route as AuthenticatedTradesClosedRouteImport } from './routes/_authenticated/trades.closed'
+import { Route as AuthenticatedTradesIdRouteImport } from './routes/_authenticated/trades.$id'
+import { Route as ApiPublicBridgeTelemetryRouteImport } from './routes/api/public/bridge/telemetry'
+import { Route as ApiPublicBridgeHeartbeatRouteImport } from './routes/api/public/bridge/heartbeat'
+import { Route as ApiPublicBridgeCommandsRouteImport } from './routes/api/public/bridge/commands'
+import { Route as ApiPublicBridgeAckRouteImport } from './routes/api/public/bridge/ack'
 
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedTradesRoute = AuthenticatedTradesRouteImport.update({
+  id: '/trades',
+  path: '/trades',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRobotRoute = AuthenticatedRobotRouteImport.update({
+  id: '/robot',
+  path: '/robot',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNotificationsRoute =
+  AuthenticatedNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLogsRoute = AuthenticatedLogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAccountsRoute = AuthenticatedAccountsRouteImport.update({
+  id: '/accounts',
+  path: '/accounts',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTradesIndexRoute =
+  AuthenticatedTradesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedTradesRoute,
+  } as any)
+const AuthenticatedTradesOpenRoute = AuthenticatedTradesOpenRouteImport.update({
+  id: '/open',
+  path: '/open',
+  getParentRoute: () => AuthenticatedTradesRoute,
+} as any)
+const AuthenticatedTradesHistoryRoute =
+  AuthenticatedTradesHistoryRouteImport.update({
+    id: '/history',
+    path: '/history',
+    getParentRoute: () => AuthenticatedTradesRoute,
+  } as any)
+const AuthenticatedTradesClosedRoute =
+  AuthenticatedTradesClosedRouteImport.update({
+    id: '/closed',
+    path: '/closed',
+    getParentRoute: () => AuthenticatedTradesRoute,
+  } as any)
+const AuthenticatedTradesIdRoute = AuthenticatedTradesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AuthenticatedTradesRoute,
+} as any)
+const ApiPublicBridgeTelemetryRoute =
+  ApiPublicBridgeTelemetryRouteImport.update({
+    id: '/api/public/bridge/telemetry',
+    path: '/api/public/bridge/telemetry',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicBridgeHeartbeatRoute =
+  ApiPublicBridgeHeartbeatRouteImport.update({
+    id: '/api/public/bridge/heartbeat',
+    path: '/api/public/bridge/heartbeat',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicBridgeCommandsRoute = ApiPublicBridgeCommandsRouteImport.update({
+  id: '/api/public/bridge/commands',
+  path: '/api/public/bridge/commands',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBridgeAckRoute = ApiPublicBridgeAckRouteImport.update({
+  id: '/api/public/bridge/ack',
+  path: '/api/public/bridge/ack',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/accounts': typeof AuthenticatedAccountsRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/logs': typeof AuthenticatedLogsRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/robot': typeof AuthenticatedRobotRoute
+  '/trades': typeof AuthenticatedTradesRouteWithChildren
+  '/trades/$id': typeof AuthenticatedTradesIdRoute
+  '/trades/closed': typeof AuthenticatedTradesClosedRoute
+  '/trades/history': typeof AuthenticatedTradesHistoryRoute
+  '/trades/open': typeof AuthenticatedTradesOpenRoute
+  '/trades/': typeof AuthenticatedTradesIndexRoute
+  '/api/public/bridge/ack': typeof ApiPublicBridgeAckRoute
+  '/api/public/bridge/commands': typeof ApiPublicBridgeCommandsRoute
+  '/api/public/bridge/heartbeat': typeof ApiPublicBridgeHeartbeatRoute
+  '/api/public/bridge/telemetry': typeof ApiPublicBridgeTelemetryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/accounts': typeof AuthenticatedAccountsRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/logs': typeof AuthenticatedLogsRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/robot': typeof AuthenticatedRobotRoute
+  '/trades/$id': typeof AuthenticatedTradesIdRoute
+  '/trades/closed': typeof AuthenticatedTradesClosedRoute
+  '/trades/history': typeof AuthenticatedTradesHistoryRoute
+  '/trades/open': typeof AuthenticatedTradesOpenRoute
+  '/trades': typeof AuthenticatedTradesIndexRoute
+  '/api/public/bridge/ack': typeof ApiPublicBridgeAckRoute
+  '/api/public/bridge/commands': typeof ApiPublicBridgeCommandsRoute
+  '/api/public/bridge/heartbeat': typeof ApiPublicBridgeHeartbeatRoute
+  '/api/public/bridge/telemetry': typeof ApiPublicBridgeTelemetryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/accounts': typeof AuthenticatedAccountsRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/logs': typeof AuthenticatedLogsRoute
+  '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
+  '/_authenticated/robot': typeof AuthenticatedRobotRoute
+  '/_authenticated/trades': typeof AuthenticatedTradesRouteWithChildren
+  '/_authenticated/trades/$id': typeof AuthenticatedTradesIdRoute
+  '/_authenticated/trades/closed': typeof AuthenticatedTradesClosedRoute
+  '/_authenticated/trades/history': typeof AuthenticatedTradesHistoryRoute
+  '/_authenticated/trades/open': typeof AuthenticatedTradesOpenRoute
+  '/_authenticated/trades/': typeof AuthenticatedTradesIndexRoute
+  '/api/public/bridge/ack': typeof ApiPublicBridgeAckRoute
+  '/api/public/bridge/commands': typeof ApiPublicBridgeCommandsRoute
+  '/api/public/bridge/heartbeat': typeof ApiPublicBridgeHeartbeatRoute
+  '/api/public/bridge/telemetry': typeof ApiPublicBridgeTelemetryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/accounts'
+    | '/admin'
+    | '/dashboard'
+    | '/logs'
+    | '/notifications'
+    | '/robot'
+    | '/trades'
+    | '/trades/$id'
+    | '/trades/closed'
+    | '/trades/history'
+    | '/trades/open'
+    | '/trades/'
+    | '/api/public/bridge/ack'
+    | '/api/public/bridge/commands'
+    | '/api/public/bridge/heartbeat'
+    | '/api/public/bridge/telemetry'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/accounts'
+    | '/admin'
+    | '/dashboard'
+    | '/logs'
+    | '/notifications'
+    | '/robot'
+    | '/trades/$id'
+    | '/trades/closed'
+    | '/trades/history'
+    | '/trades/open'
+    | '/trades'
+    | '/api/public/bridge/ack'
+    | '/api/public/bridge/commands'
+    | '/api/public/bridge/heartbeat'
+    | '/api/public/bridge/telemetry'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/accounts'
+    | '/_authenticated/admin'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/logs'
+    | '/_authenticated/notifications'
+    | '/_authenticated/robot'
+    | '/_authenticated/trades'
+    | '/_authenticated/trades/$id'
+    | '/_authenticated/trades/closed'
+    | '/_authenticated/trades/history'
+    | '/_authenticated/trades/open'
+    | '/_authenticated/trades/'
+    | '/api/public/bridge/ack'
+    | '/api/public/bridge/commands'
+    | '/api/public/bridge/heartbeat'
+    | '/api/public/bridge/telemetry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicBridgeAckRoute: typeof ApiPublicBridgeAckRoute
+  ApiPublicBridgeCommandsRoute: typeof ApiPublicBridgeCommandsRoute
+  ApiPublicBridgeHeartbeatRoute: typeof ApiPublicBridgeHeartbeatRoute
+  ApiPublicBridgeTelemetryRoute: typeof ApiPublicBridgeTelemetryRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +307,173 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/trades': {
+      id: '/_authenticated/trades'
+      path: '/trades'
+      fullPath: '/trades'
+      preLoaderRoute: typeof AuthenticatedTradesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/robot': {
+      id: '/_authenticated/robot'
+      path: '/robot'
+      fullPath: '/robot'
+      preLoaderRoute: typeof AuthenticatedRobotRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notifications': {
+      id: '/_authenticated/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/logs': {
+      id: '/_authenticated/logs'
+      path: '/logs'
+      fullPath: '/logs'
+      preLoaderRoute: typeof AuthenticatedLogsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/accounts': {
+      id: '/_authenticated/accounts'
+      path: '/accounts'
+      fullPath: '/accounts'
+      preLoaderRoute: typeof AuthenticatedAccountsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trades/': {
+      id: '/_authenticated/trades/'
+      path: '/'
+      fullPath: '/trades/'
+      preLoaderRoute: typeof AuthenticatedTradesIndexRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
+    '/_authenticated/trades/open': {
+      id: '/_authenticated/trades/open'
+      path: '/open'
+      fullPath: '/trades/open'
+      preLoaderRoute: typeof AuthenticatedTradesOpenRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
+    '/_authenticated/trades/history': {
+      id: '/_authenticated/trades/history'
+      path: '/history'
+      fullPath: '/trades/history'
+      preLoaderRoute: typeof AuthenticatedTradesHistoryRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
+    '/_authenticated/trades/closed': {
+      id: '/_authenticated/trades/closed'
+      path: '/closed'
+      fullPath: '/trades/closed'
+      preLoaderRoute: typeof AuthenticatedTradesClosedRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
+    '/_authenticated/trades/$id': {
+      id: '/_authenticated/trades/$id'
+      path: '/$id'
+      fullPath: '/trades/$id'
+      preLoaderRoute: typeof AuthenticatedTradesIdRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
+    '/api/public/bridge/telemetry': {
+      id: '/api/public/bridge/telemetry'
+      path: '/api/public/bridge/telemetry'
+      fullPath: '/api/public/bridge/telemetry'
+      preLoaderRoute: typeof ApiPublicBridgeTelemetryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bridge/heartbeat': {
+      id: '/api/public/bridge/heartbeat'
+      path: '/api/public/bridge/heartbeat'
+      fullPath: '/api/public/bridge/heartbeat'
+      preLoaderRoute: typeof ApiPublicBridgeHeartbeatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bridge/commands': {
+      id: '/api/public/bridge/commands'
+      path: '/api/public/bridge/commands'
+      fullPath: '/api/public/bridge/commands'
+      preLoaderRoute: typeof ApiPublicBridgeCommandsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bridge/ack': {
+      id: '/api/public/bridge/ack'
+      path: '/api/public/bridge/ack'
+      fullPath: '/api/public/bridge/ack'
+      preLoaderRoute: typeof ApiPublicBridgeAckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedTradesRouteChildren {
+  AuthenticatedTradesIdRoute: typeof AuthenticatedTradesIdRoute
+  AuthenticatedTradesClosedRoute: typeof AuthenticatedTradesClosedRoute
+  AuthenticatedTradesHistoryRoute: typeof AuthenticatedTradesHistoryRoute
+  AuthenticatedTradesOpenRoute: typeof AuthenticatedTradesOpenRoute
+  AuthenticatedTradesIndexRoute: typeof AuthenticatedTradesIndexRoute
+}
+
+const AuthenticatedTradesRouteChildren: AuthenticatedTradesRouteChildren = {
+  AuthenticatedTradesIdRoute: AuthenticatedTradesIdRoute,
+  AuthenticatedTradesClosedRoute: AuthenticatedTradesClosedRoute,
+  AuthenticatedTradesHistoryRoute: AuthenticatedTradesHistoryRoute,
+  AuthenticatedTradesOpenRoute: AuthenticatedTradesOpenRoute,
+  AuthenticatedTradesIndexRoute: AuthenticatedTradesIndexRoute,
+}
+
+const AuthenticatedTradesRouteWithChildren =
+  AuthenticatedTradesRoute._addFileChildren(AuthenticatedTradesRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountsRoute: typeof AuthenticatedAccountsRoute
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedLogsRoute: typeof AuthenticatedLogsRoute
+  AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
+  AuthenticatedRobotRoute: typeof AuthenticatedRobotRoute
+  AuthenticatedTradesRoute: typeof AuthenticatedTradesRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountsRoute: AuthenticatedAccountsRoute,
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedLogsRoute: AuthenticatedLogsRoute,
+  AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
+  AuthenticatedRobotRoute: AuthenticatedRobotRoute,
+  AuthenticatedTradesRoute: AuthenticatedTradesRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicBridgeAckRoute: ApiPublicBridgeAckRoute,
+  ApiPublicBridgeCommandsRoute: ApiPublicBridgeCommandsRoute,
+  ApiPublicBridgeHeartbeatRoute: ApiPublicBridgeHeartbeatRoute,
+  ApiPublicBridgeTelemetryRoute: ApiPublicBridgeTelemetryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
