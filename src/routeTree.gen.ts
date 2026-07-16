@@ -13,7 +13,13 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedTradesRouteImport } from './routes/_authenticated/trades'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedTradesIndexRouteImport } from './routes/_authenticated/trades.index'
+import { Route as AuthenticatedTradesOpenRouteImport } from './routes/_authenticated/trades.open'
+import { Route as AuthenticatedTradesHistoryRouteImport } from './routes/_authenticated/trades.history'
+import { Route as AuthenticatedTradesClosedRouteImport } from './routes/_authenticated/trades.closed'
+import { Route as AuthenticatedTradesIdRouteImport } from './routes/_authenticated/trades.$id'
 
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
@@ -34,10 +40,43 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedTradesRoute = AuthenticatedTradesRouteImport.update({
+  id: '/trades',
+  path: '/trades',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTradesIndexRoute =
+  AuthenticatedTradesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedTradesRoute,
+  } as any)
+const AuthenticatedTradesOpenRoute = AuthenticatedTradesOpenRouteImport.update({
+  id: '/open',
+  path: '/open',
+  getParentRoute: () => AuthenticatedTradesRoute,
+} as any)
+const AuthenticatedTradesHistoryRoute =
+  AuthenticatedTradesHistoryRouteImport.update({
+    id: '/history',
+    path: '/history',
+    getParentRoute: () => AuthenticatedTradesRoute,
+  } as any)
+const AuthenticatedTradesClosedRoute =
+  AuthenticatedTradesClosedRouteImport.update({
+    id: '/closed',
+    path: '/closed',
+    getParentRoute: () => AuthenticatedTradesRoute,
+  } as any)
+const AuthenticatedTradesIdRoute = AuthenticatedTradesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AuthenticatedTradesRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -45,12 +84,23 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/trades': typeof AuthenticatedTradesRouteWithChildren
+  '/trades/$id': typeof AuthenticatedTradesIdRoute
+  '/trades/closed': typeof AuthenticatedTradesClosedRoute
+  '/trades/history': typeof AuthenticatedTradesHistoryRoute
+  '/trades/open': typeof AuthenticatedTradesOpenRoute
+  '/trades/': typeof AuthenticatedTradesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/trades/$id': typeof AuthenticatedTradesIdRoute
+  '/trades/closed': typeof AuthenticatedTradesClosedRoute
+  '/trades/history': typeof AuthenticatedTradesHistoryRoute
+  '/trades/open': typeof AuthenticatedTradesOpenRoute
+  '/trades': typeof AuthenticatedTradesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -59,12 +109,37 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/trades': typeof AuthenticatedTradesRouteWithChildren
+  '/_authenticated/trades/$id': typeof AuthenticatedTradesIdRoute
+  '/_authenticated/trades/closed': typeof AuthenticatedTradesClosedRoute
+  '/_authenticated/trades/history': typeof AuthenticatedTradesHistoryRoute
+  '/_authenticated/trades/open': typeof AuthenticatedTradesOpenRoute
+  '/_authenticated/trades/': typeof AuthenticatedTradesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/reset-password' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/dashboard'
+    | '/trades'
+    | '/trades/$id'
+    | '/trades/closed'
+    | '/trades/history'
+    | '/trades/open'
+    | '/trades/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/reset-password' | '/dashboard'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/dashboard'
+    | '/trades/$id'
+    | '/trades/closed'
+    | '/trades/history'
+    | '/trades/open'
+    | '/trades'
   id:
     | '__root__'
     | '/'
@@ -72,6 +147,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/dashboard'
+    | '/_authenticated/trades'
+    | '/_authenticated/trades/$id'
+    | '/_authenticated/trades/closed'
+    | '/_authenticated/trades/history'
+    | '/_authenticated/trades/open'
+    | '/_authenticated/trades/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -111,6 +192,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/trades': {
+      id: '/_authenticated/trades'
+      path: '/trades'
+      fullPath: '/trades'
+      preLoaderRoute: typeof AuthenticatedTradesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -118,15 +206,71 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/trades/': {
+      id: '/_authenticated/trades/'
+      path: '/'
+      fullPath: '/trades/'
+      preLoaderRoute: typeof AuthenticatedTradesIndexRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
+    '/_authenticated/trades/open': {
+      id: '/_authenticated/trades/open'
+      path: '/open'
+      fullPath: '/trades/open'
+      preLoaderRoute: typeof AuthenticatedTradesOpenRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
+    '/_authenticated/trades/history': {
+      id: '/_authenticated/trades/history'
+      path: '/history'
+      fullPath: '/trades/history'
+      preLoaderRoute: typeof AuthenticatedTradesHistoryRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
+    '/_authenticated/trades/closed': {
+      id: '/_authenticated/trades/closed'
+      path: '/closed'
+      fullPath: '/trades/closed'
+      preLoaderRoute: typeof AuthenticatedTradesClosedRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
+    '/_authenticated/trades/$id': {
+      id: '/_authenticated/trades/$id'
+      path: '/$id'
+      fullPath: '/trades/$id'
+      preLoaderRoute: typeof AuthenticatedTradesIdRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
+    }
   }
 }
 
+interface AuthenticatedTradesRouteChildren {
+  AuthenticatedTradesIdRoute: typeof AuthenticatedTradesIdRoute
+  AuthenticatedTradesClosedRoute: typeof AuthenticatedTradesClosedRoute
+  AuthenticatedTradesHistoryRoute: typeof AuthenticatedTradesHistoryRoute
+  AuthenticatedTradesOpenRoute: typeof AuthenticatedTradesOpenRoute
+  AuthenticatedTradesIndexRoute: typeof AuthenticatedTradesIndexRoute
+}
+
+const AuthenticatedTradesRouteChildren: AuthenticatedTradesRouteChildren = {
+  AuthenticatedTradesIdRoute: AuthenticatedTradesIdRoute,
+  AuthenticatedTradesClosedRoute: AuthenticatedTradesClosedRoute,
+  AuthenticatedTradesHistoryRoute: AuthenticatedTradesHistoryRoute,
+  AuthenticatedTradesOpenRoute: AuthenticatedTradesOpenRoute,
+  AuthenticatedTradesIndexRoute: AuthenticatedTradesIndexRoute,
+}
+
+const AuthenticatedTradesRouteWithChildren =
+  AuthenticatedTradesRoute._addFileChildren(AuthenticatedTradesRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedTradesRoute: typeof AuthenticatedTradesRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedTradesRoute: AuthenticatedTradesRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
