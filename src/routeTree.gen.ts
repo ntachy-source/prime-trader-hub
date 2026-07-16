@@ -14,6 +14,9 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedTradesRouteImport } from './routes/_authenticated/trades'
+import { Route as AuthenticatedRobotRouteImport } from './routes/_authenticated/robot'
+import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
+import { Route as AuthenticatedLogsRouteImport } from './routes/_authenticated/logs'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedTradesIndexRouteImport } from './routes/_authenticated/trades.index'
 import { Route as AuthenticatedTradesOpenRouteImport } from './routes/_authenticated/trades.open'
@@ -43,6 +46,22 @@ const IndexRoute = IndexRouteImport.update({
 const AuthenticatedTradesRoute = AuthenticatedTradesRouteImport.update({
   id: '/trades',
   path: '/trades',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRobotRoute = AuthenticatedRobotRouteImport.update({
+  id: '/robot',
+  path: '/robot',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNotificationsRoute =
+  AuthenticatedNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLogsRoute = AuthenticatedLogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -84,6 +103,9 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/logs': typeof AuthenticatedLogsRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/robot': typeof AuthenticatedRobotRoute
   '/trades': typeof AuthenticatedTradesRouteWithChildren
   '/trades/$id': typeof AuthenticatedTradesIdRoute
   '/trades/closed': typeof AuthenticatedTradesClosedRoute
@@ -96,6 +118,9 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/logs': typeof AuthenticatedLogsRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/robot': typeof AuthenticatedRobotRoute
   '/trades/$id': typeof AuthenticatedTradesIdRoute
   '/trades/closed': typeof AuthenticatedTradesClosedRoute
   '/trades/history': typeof AuthenticatedTradesHistoryRoute
@@ -109,6 +134,9 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/logs': typeof AuthenticatedLogsRoute
+  '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
+  '/_authenticated/robot': typeof AuthenticatedRobotRoute
   '/_authenticated/trades': typeof AuthenticatedTradesRouteWithChildren
   '/_authenticated/trades/$id': typeof AuthenticatedTradesIdRoute
   '/_authenticated/trades/closed': typeof AuthenticatedTradesClosedRoute
@@ -123,6 +151,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/dashboard'
+    | '/logs'
+    | '/notifications'
+    | '/robot'
     | '/trades'
     | '/trades/$id'
     | '/trades/closed'
@@ -135,6 +166,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/dashboard'
+    | '/logs'
+    | '/notifications'
+    | '/robot'
     | '/trades/$id'
     | '/trades/closed'
     | '/trades/history'
@@ -147,6 +181,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/dashboard'
+    | '/_authenticated/logs'
+    | '/_authenticated/notifications'
+    | '/_authenticated/robot'
     | '/_authenticated/trades'
     | '/_authenticated/trades/$id'
     | '/_authenticated/trades/closed'
@@ -197,6 +234,27 @@ declare module '@tanstack/react-router' {
       path: '/trades'
       fullPath: '/trades'
       preLoaderRoute: typeof AuthenticatedTradesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/robot': {
+      id: '/_authenticated/robot'
+      path: '/robot'
+      fullPath: '/robot'
+      preLoaderRoute: typeof AuthenticatedRobotRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notifications': {
+      id: '/_authenticated/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/logs': {
+      id: '/_authenticated/logs'
+      path: '/logs'
+      fullPath: '/logs'
+      preLoaderRoute: typeof AuthenticatedLogsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
@@ -265,11 +323,17 @@ const AuthenticatedTradesRouteWithChildren =
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedLogsRoute: typeof AuthenticatedLogsRoute
+  AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
+  AuthenticatedRobotRoute: typeof AuthenticatedRobotRoute
   AuthenticatedTradesRoute: typeof AuthenticatedTradesRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedLogsRoute: AuthenticatedLogsRoute,
+  AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
+  AuthenticatedRobotRoute: AuthenticatedRobotRoute,
   AuthenticatedTradesRoute: AuthenticatedTradesRouteWithChildren,
 }
 
