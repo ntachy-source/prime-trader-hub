@@ -25,6 +25,10 @@ import { Route as AuthenticatedTradesOpenRouteImport } from './routes/_authentic
 import { Route as AuthenticatedTradesHistoryRouteImport } from './routes/_authenticated/trades.history'
 import { Route as AuthenticatedTradesClosedRouteImport } from './routes/_authenticated/trades.closed'
 import { Route as AuthenticatedTradesIdRouteImport } from './routes/_authenticated/trades.$id'
+import { Route as ApiPublicBridgeTelemetryRouteImport } from './routes/api/public/bridge/telemetry'
+import { Route as ApiPublicBridgeHeartbeatRouteImport } from './routes/api/public/bridge/heartbeat'
+import { Route as ApiPublicBridgeCommandsRouteImport } from './routes/api/public/bridge/commands'
+import { Route as ApiPublicBridgeAckRouteImport } from './routes/api/public/bridge/ack'
 
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
@@ -109,6 +113,28 @@ const AuthenticatedTradesIdRoute = AuthenticatedTradesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => AuthenticatedTradesRoute,
 } as any)
+const ApiPublicBridgeTelemetryRoute =
+  ApiPublicBridgeTelemetryRouteImport.update({
+    id: '/api/public/bridge/telemetry',
+    path: '/api/public/bridge/telemetry',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicBridgeHeartbeatRoute =
+  ApiPublicBridgeHeartbeatRouteImport.update({
+    id: '/api/public/bridge/heartbeat',
+    path: '/api/public/bridge/heartbeat',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicBridgeCommandsRoute = ApiPublicBridgeCommandsRouteImport.update({
+  id: '/api/public/bridge/commands',
+  path: '/api/public/bridge/commands',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBridgeAckRoute = ApiPublicBridgeAckRouteImport.update({
+  id: '/api/public/bridge/ack',
+  path: '/api/public/bridge/ack',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -126,6 +152,10 @@ export interface FileRoutesByFullPath {
   '/trades/history': typeof AuthenticatedTradesHistoryRoute
   '/trades/open': typeof AuthenticatedTradesOpenRoute
   '/trades/': typeof AuthenticatedTradesIndexRoute
+  '/api/public/bridge/ack': typeof ApiPublicBridgeAckRoute
+  '/api/public/bridge/commands': typeof ApiPublicBridgeCommandsRoute
+  '/api/public/bridge/heartbeat': typeof ApiPublicBridgeHeartbeatRoute
+  '/api/public/bridge/telemetry': typeof ApiPublicBridgeTelemetryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -142,6 +172,10 @@ export interface FileRoutesByTo {
   '/trades/history': typeof AuthenticatedTradesHistoryRoute
   '/trades/open': typeof AuthenticatedTradesOpenRoute
   '/trades': typeof AuthenticatedTradesIndexRoute
+  '/api/public/bridge/ack': typeof ApiPublicBridgeAckRoute
+  '/api/public/bridge/commands': typeof ApiPublicBridgeCommandsRoute
+  '/api/public/bridge/heartbeat': typeof ApiPublicBridgeHeartbeatRoute
+  '/api/public/bridge/telemetry': typeof ApiPublicBridgeTelemetryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -161,6 +195,10 @@ export interface FileRoutesById {
   '/_authenticated/trades/history': typeof AuthenticatedTradesHistoryRoute
   '/_authenticated/trades/open': typeof AuthenticatedTradesOpenRoute
   '/_authenticated/trades/': typeof AuthenticatedTradesIndexRoute
+  '/api/public/bridge/ack': typeof ApiPublicBridgeAckRoute
+  '/api/public/bridge/commands': typeof ApiPublicBridgeCommandsRoute
+  '/api/public/bridge/heartbeat': typeof ApiPublicBridgeHeartbeatRoute
+  '/api/public/bridge/telemetry': typeof ApiPublicBridgeTelemetryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,6 +218,10 @@ export interface FileRouteTypes {
     | '/trades/history'
     | '/trades/open'
     | '/trades/'
+    | '/api/public/bridge/ack'
+    | '/api/public/bridge/commands'
+    | '/api/public/bridge/heartbeat'
+    | '/api/public/bridge/telemetry'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -196,6 +238,10 @@ export interface FileRouteTypes {
     | '/trades/history'
     | '/trades/open'
     | '/trades'
+    | '/api/public/bridge/ack'
+    | '/api/public/bridge/commands'
+    | '/api/public/bridge/heartbeat'
+    | '/api/public/bridge/telemetry'
   id:
     | '__root__'
     | '/'
@@ -214,6 +260,10 @@ export interface FileRouteTypes {
     | '/_authenticated/trades/history'
     | '/_authenticated/trades/open'
     | '/_authenticated/trades/'
+    | '/api/public/bridge/ack'
+    | '/api/public/bridge/commands'
+    | '/api/public/bridge/heartbeat'
+    | '/api/public/bridge/telemetry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -221,6 +271,10 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicBridgeAckRoute: typeof ApiPublicBridgeAckRoute
+  ApiPublicBridgeCommandsRoute: typeof ApiPublicBridgeCommandsRoute
+  ApiPublicBridgeHeartbeatRoute: typeof ApiPublicBridgeHeartbeatRoute
+  ApiPublicBridgeTelemetryRoute: typeof ApiPublicBridgeTelemetryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -337,6 +391,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTradesIdRouteImport
       parentRoute: typeof AuthenticatedTradesRoute
     }
+    '/api/public/bridge/telemetry': {
+      id: '/api/public/bridge/telemetry'
+      path: '/api/public/bridge/telemetry'
+      fullPath: '/api/public/bridge/telemetry'
+      preLoaderRoute: typeof ApiPublicBridgeTelemetryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bridge/heartbeat': {
+      id: '/api/public/bridge/heartbeat'
+      path: '/api/public/bridge/heartbeat'
+      fullPath: '/api/public/bridge/heartbeat'
+      preLoaderRoute: typeof ApiPublicBridgeHeartbeatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bridge/commands': {
+      id: '/api/public/bridge/commands'
+      path: '/api/public/bridge/commands'
+      fullPath: '/api/public/bridge/commands'
+      preLoaderRoute: typeof ApiPublicBridgeCommandsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bridge/ack': {
+      id: '/api/public/bridge/ack'
+      path: '/api/public/bridge/ack'
+      fullPath: '/api/public/bridge/ack'
+      preLoaderRoute: typeof ApiPublicBridgeAckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -387,6 +469,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicBridgeAckRoute: ApiPublicBridgeAckRoute,
+  ApiPublicBridgeCommandsRoute: ApiPublicBridgeCommandsRoute,
+  ApiPublicBridgeHeartbeatRoute: ApiPublicBridgeHeartbeatRoute,
+  ApiPublicBridgeTelemetryRoute: ApiPublicBridgeTelemetryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
