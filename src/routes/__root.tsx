@@ -81,9 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Prime Chopper is a premium fintech dashboard for monitoring and controlling your MetaTrader 4/5 Expert Advisor running on a Windows VPS." },
       { name: "author", content: "Prime Chopper" },
       { property: "og:title", content: "Prime Chopper — MT4/MT5 Robot Command Center" },
-      { property: "og:description", content: "Monitor and control your MetaTrader Expert Advisor from a secure, real-time dashboard." },
+      { property: "og:description", content: "Prime Chopper is a premium fintech dashboard for monitoring and controlling your MetaTrader 4/5 Expert Advisor running on a Windows VPS." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Prime Chopper — MT4/MT5 Robot Command Center" },
+      { name: "twitter:description", content: "Prime Chopper is a premium fintech dashboard for monitoring and controlling your MetaTrader 4/5 Expert Advisor running on a Windows VPS." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b78a47a3-33d1-4f2b-9186-ad90c8cea501/id-preview-a87fbff2--a8046693-0c8e-45bf-8f4d-dcc1a79b2549.lovable.app-1784281121286.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b78a47a3-33d1-4f2b-9186-ad90c8cea501/id-preview-a87fbff2--a8046693-0c8e-45bf-8f4d-dcc1a79b2549.lovable.app-1784281121286.png" },
     ],
     links: [
       {
