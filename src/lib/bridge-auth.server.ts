@@ -8,8 +8,10 @@ export async function sha256Hex(text: string): Promise<string> {
 }
 
 export async function authenticateBridge(request: Request): Promise<{ trading_account_id: string; user_id: string; key_id: string; supabase: SupabaseClient<Database> }> {
-  const key = request.headers.get("x-api-key");
-  if (!key) throw new Response("Missing x-api-key", { status: 401 });
+  const authHeader = request.headers.get("authorization");
+  const bearer = authHeader?.toLowerCase().startsWith("bearer ") ? authHeader.slice(7).trim() : null;
+  const key = request.headers.get("x-api-key")?.trim() || bearer;
+  if (!key) throw new Response("Missing API key", { status: 401 });
   const hash = await sha256Hex(key);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: keyRow, error } = await supabaseAdmin.from("api_keys").select("id, trading_account_id, revoked_at").eq("key_hash", hash).maybeSingle();

@@ -9,30 +9,34 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedTradesRouteImport } from './routes/_authenticated/trades'
-import { Route as AuthenticatedRobotRouteImport } from './routes/_authenticated/robot'
-import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
-import { Route as AuthenticatedLogsRouteImport } from './routes/_authenticated/logs'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAccountsRouteImport } from './routes/_authenticated/accounts'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedLogsRouteImport } from './routes/_authenticated/logs'
+import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
+import { Route as AuthenticatedRobotRouteImport } from './routes/_authenticated/robot'
+import { Route as AuthenticatedTradesRouteImport } from './routes/_authenticated/trades'
 import { Route as AuthenticatedTradesIndexRouteImport } from './routes/_authenticated/trades.index'
-import { Route as AuthenticatedTradesOpenRouteImport } from './routes/_authenticated/trades.open'
-import { Route as AuthenticatedTradesHistoryRouteImport } from './routes/_authenticated/trades.history'
-import { Route as AuthenticatedTradesClosedRouteImport } from './routes/_authenticated/trades.closed'
 import { Route as AuthenticatedTradesIdRouteImport } from './routes/_authenticated/trades.$id'
-import { Route as ApiPublicBridgeTelemetryRouteImport } from './routes/api/public/bridge/telemetry'
-import { Route as ApiPublicBridgeHeartbeatRouteImport } from './routes/api/public/bridge/heartbeat'
-import { Route as ApiPublicBridgeCommandsRouteImport } from './routes/api/public/bridge/commands'
+import { Route as AuthenticatedTradesClosedRouteImport } from './routes/_authenticated/trades.closed'
+import { Route as AuthenticatedTradesHistoryRouteImport } from './routes/_authenticated/trades.history'
+import { Route as AuthenticatedTradesOpenRouteImport } from './routes/_authenticated/trades.open'
 import { Route as ApiPublicBridgeAckRouteImport } from './routes/api/public/bridge/ack'
+import { Route as ApiPublicBridgeCommandsRouteImport } from './routes/api/public/bridge/commands'
+import { Route as ApiPublicBridgeHeartbeatRouteImport } from './routes/api/public/bridge/heartbeat'
+import { Route as ApiPublicBridgeTelemetryRouteImport } from './routes/api/public/bridge/telemetry'
 
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -40,23 +44,29 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedTradesRoute = AuthenticatedTradesRouteImport.update({
-  id: '/trades',
-  path: '/trades',
+const AuthenticatedAccountsRoute = AuthenticatedAccountsRouteImport.update({
+  id: '/accounts',
+  path: '/accounts',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedRobotRoute = AuthenticatedRobotRouteImport.update({
-  id: '/robot',
-  path: '/robot',
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLogsRoute = AuthenticatedLogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedNotificationsRoute =
@@ -65,24 +75,14 @@ const AuthenticatedNotificationsRoute =
     path: '/notifications',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedLogsRoute = AuthenticatedLogsRouteImport.update({
-  id: '/logs',
-  path: '/logs',
+const AuthenticatedRobotRoute = AuthenticatedRobotRouteImport.update({
+  id: '/robot',
+  path: '/robot',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAccountsRoute = AuthenticatedAccountsRouteImport.update({
-  id: '/accounts',
-  path: '/accounts',
+const AuthenticatedTradesRoute = AuthenticatedTradesRouteImport.update({
+  id: '/trades',
+  path: '/trades',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedTradesIndexRoute =
@@ -91,50 +91,50 @@ const AuthenticatedTradesIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedTradesRoute,
   } as any)
-const AuthenticatedTradesOpenRoute = AuthenticatedTradesOpenRouteImport.update({
-  id: '/open',
-  path: '/open',
+const AuthenticatedTradesIdRoute = AuthenticatedTradesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
   getParentRoute: () => AuthenticatedTradesRoute,
 } as any)
-const AuthenticatedTradesHistoryRoute =
-  AuthenticatedTradesHistoryRouteImport.update({
-    id: '/history',
-    path: '/history',
-    getParentRoute: () => AuthenticatedTradesRoute,
-  } as any)
 const AuthenticatedTradesClosedRoute =
   AuthenticatedTradesClosedRouteImport.update({
     id: '/closed',
     path: '/closed',
     getParentRoute: () => AuthenticatedTradesRoute,
   } as any)
-const AuthenticatedTradesIdRoute = AuthenticatedTradesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
+const AuthenticatedTradesHistoryRoute =
+  AuthenticatedTradesHistoryRouteImport.update({
+    id: '/history',
+    path: '/history',
+    getParentRoute: () => AuthenticatedTradesRoute,
+  } as any)
+const AuthenticatedTradesOpenRoute = AuthenticatedTradesOpenRouteImport.update({
+  id: '/open',
+  path: '/open',
   getParentRoute: () => AuthenticatedTradesRoute,
-} as any)
-const ApiPublicBridgeTelemetryRoute =
-  ApiPublicBridgeTelemetryRouteImport.update({
-    id: '/api/public/bridge/telemetry',
-    path: '/api/public/bridge/telemetry',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicBridgeHeartbeatRoute =
-  ApiPublicBridgeHeartbeatRouteImport.update({
-    id: '/api/public/bridge/heartbeat',
-    path: '/api/public/bridge/heartbeat',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicBridgeCommandsRoute = ApiPublicBridgeCommandsRouteImport.update({
-  id: '/api/public/bridge/commands',
-  path: '/api/public/bridge/commands',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicBridgeAckRoute = ApiPublicBridgeAckRouteImport.update({
   id: '/api/public/bridge/ack',
   path: '/api/public/bridge/ack',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBridgeCommandsRoute = ApiPublicBridgeCommandsRouteImport.update({
+  id: '/api/public/bridge/commands',
+  path: '/api/public/bridge/commands',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBridgeHeartbeatRoute =
+  ApiPublicBridgeHeartbeatRouteImport.update({
+    id: '/api/public/bridge/heartbeat',
+    path: '/api/public/bridge/heartbeat',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicBridgeTelemetryRoute =
+  ApiPublicBridgeTelemetryRouteImport.update({
+    id: '/api/public/bridge/telemetry',
+    path: '/api/public/bridge/telemetry',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -279,18 +279,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -300,46 +293,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/trades': {
-      id: '/_authenticated/trades'
-      path: '/trades'
-      fullPath: '/trades'
-      preLoaderRoute: typeof AuthenticatedTradesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/robot': {
-      id: '/_authenticated/robot'
-      path: '/robot'
-      fullPath: '/robot'
-      preLoaderRoute: typeof AuthenticatedRobotRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/notifications': {
-      id: '/_authenticated/notifications'
-      path: '/notifications'
-      fullPath: '/notifications'
-      preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/logs': {
-      id: '/_authenticated/logs'
-      path: '/logs'
-      fullPath: '/logs'
-      preLoaderRoute: typeof AuthenticatedLogsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+    '/_authenticated/accounts': {
+      id: '/_authenticated/accounts'
+      path: '/accounts'
+      fullPath: '/accounts'
+      preLoaderRoute: typeof AuthenticatedAccountsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin': {
@@ -349,11 +321,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/accounts': {
-      id: '/_authenticated/accounts'
-      path: '/accounts'
-      fullPath: '/accounts'
-      preLoaderRoute: typeof AuthenticatedAccountsRouteImport
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/logs': {
+      id: '/_authenticated/logs'
+      path: '/logs'
+      fullPath: '/logs'
+      preLoaderRoute: typeof AuthenticatedLogsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notifications': {
+      id: '/_authenticated/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/robot': {
+      id: '/_authenticated/robot'
+      path: '/robot'
+      fullPath: '/robot'
+      preLoaderRoute: typeof AuthenticatedRobotRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trades': {
+      id: '/_authenticated/trades'
+      path: '/trades'
+      fullPath: '/trades'
+      preLoaderRoute: typeof AuthenticatedTradesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/trades/': {
@@ -363,18 +363,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTradesIndexRouteImport
       parentRoute: typeof AuthenticatedTradesRoute
     }
-    '/_authenticated/trades/open': {
-      id: '/_authenticated/trades/open'
-      path: '/open'
-      fullPath: '/trades/open'
-      preLoaderRoute: typeof AuthenticatedTradesOpenRouteImport
-      parentRoute: typeof AuthenticatedTradesRoute
-    }
-    '/_authenticated/trades/history': {
-      id: '/_authenticated/trades/history'
-      path: '/history'
-      fullPath: '/trades/history'
-      preLoaderRoute: typeof AuthenticatedTradesHistoryRouteImport
+    '/_authenticated/trades/$id': {
+      id: '/_authenticated/trades/$id'
+      path: '/$id'
+      fullPath: '/trades/$id'
+      preLoaderRoute: typeof AuthenticatedTradesIdRouteImport
       parentRoute: typeof AuthenticatedTradesRoute
     }
     '/_authenticated/trades/closed': {
@@ -384,25 +377,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTradesClosedRouteImport
       parentRoute: typeof AuthenticatedTradesRoute
     }
-    '/_authenticated/trades/$id': {
-      id: '/_authenticated/trades/$id'
-      path: '/$id'
-      fullPath: '/trades/$id'
-      preLoaderRoute: typeof AuthenticatedTradesIdRouteImport
+    '/_authenticated/trades/history': {
+      id: '/_authenticated/trades/history'
+      path: '/history'
+      fullPath: '/trades/history'
+      preLoaderRoute: typeof AuthenticatedTradesHistoryRouteImport
       parentRoute: typeof AuthenticatedTradesRoute
     }
-    '/api/public/bridge/telemetry': {
-      id: '/api/public/bridge/telemetry'
-      path: '/api/public/bridge/telemetry'
-      fullPath: '/api/public/bridge/telemetry'
-      preLoaderRoute: typeof ApiPublicBridgeTelemetryRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/trades/open': {
+      id: '/_authenticated/trades/open'
+      path: '/open'
+      fullPath: '/trades/open'
+      preLoaderRoute: typeof AuthenticatedTradesOpenRouteImport
+      parentRoute: typeof AuthenticatedTradesRoute
     }
-    '/api/public/bridge/heartbeat': {
-      id: '/api/public/bridge/heartbeat'
-      path: '/api/public/bridge/heartbeat'
-      fullPath: '/api/public/bridge/heartbeat'
-      preLoaderRoute: typeof ApiPublicBridgeHeartbeatRouteImport
+    '/api/public/bridge/ack': {
+      id: '/api/public/bridge/ack'
+      path: '/api/public/bridge/ack'
+      fullPath: '/api/public/bridge/ack'
+      preLoaderRoute: typeof ApiPublicBridgeAckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/bridge/commands': {
@@ -412,11 +405,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBridgeCommandsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/bridge/ack': {
-      id: '/api/public/bridge/ack'
-      path: '/api/public/bridge/ack'
-      fullPath: '/api/public/bridge/ack'
-      preLoaderRoute: typeof ApiPublicBridgeAckRouteImport
+    '/api/public/bridge/heartbeat': {
+      id: '/api/public/bridge/heartbeat'
+      path: '/api/public/bridge/heartbeat'
+      fullPath: '/api/public/bridge/heartbeat'
+      preLoaderRoute: typeof ApiPublicBridgeHeartbeatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bridge/telemetry': {
+      id: '/api/public/bridge/telemetry'
+      path: '/api/public/bridge/telemetry'
+      fullPath: '/api/public/bridge/telemetry'
+      preLoaderRoute: typeof ApiPublicBridgeTelemetryRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -477,3 +477,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

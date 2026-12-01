@@ -1,0 +1,18 @@
+{
+  "backend_url": "https://algo-connect-prime.lovable.app",
+  "poll_seconds": 3,
+  "heartbeat_seconds": 25,
+  "webhook_host": "127.0.0.1",
+  "webhook_port": 8787,
+  "webhook_secret": "REPLACE_WITH_LONG_RANDOM_SECRET",
+  "accounts": [
+    {
+      "label": "Main MT5",
+      "login": 12345678,
+      "password": "MT5_PASSWORD",
+      "server": "Broker-Server",
+      "terminal_path": "C:\\Program Files\\MetaTrader 5\\terminal64.exe",
+      "api_key": "pck_REPLACE_WITH_PRIME_CHOPPER_API_KEY"
+    }
+  ]
+}

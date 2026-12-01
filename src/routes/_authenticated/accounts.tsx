@@ -53,6 +53,7 @@ function AccountsPage() {
         account_number: String(f.get("account_number") ?? ""),
         account_type: String(f.get("account_type") ?? "demo") as "demo"|"live",
         currency: String(f.get("currency") ?? "USD"),
+        vps_endpoint_url: String(f.get("vps_endpoint_url") ?? ""),
       } });
       toast.success("Trading account added");
       (e.currentTarget as HTMLFormElement).reset();
@@ -112,6 +113,7 @@ function AccountsPage() {
           <Field name="server" label="MT server" placeholder="Pepperstone-Live04" required />
           <Field name="account_number" label="Account number" placeholder="12345678" required />
           <Field name="currency" label="Currency" placeholder="USD" defaultValue="USD" />
+          <Field name="vps_endpoint_url" label="VPS API endpoint (optional)" placeholder="https://vps.yourdomain.com" type="url" />
           <div className="sm:col-span-2 lg:col-span-3 flex justify-end"><Button type="submit">Add account</Button></div>
         </form>
       </section>
@@ -140,7 +142,7 @@ function AccountsPage() {
               <Button size="sm" variant="outline" onClick={() => { navigator.clipboard.writeText(newKey); toast.success("Copied"); }}><Copy className="h-4 w-4" /></Button>
               <Button size="sm" variant="ghost" onClick={() => setNewKey(null)}>Dismiss</Button>
             </div>
-            <div className="mt-2 text-xs text-muted-foreground">Paste this into <code>appsettings.json</code> on your VPS Bridge Service.</div>
+            <div className="mt-2 text-xs text-muted-foreground">Paste this into <code>vps-python-bridge/config.json</code> (Python 3.12 VPS) or <code>appsettings.json</code>.</div>
           </div>
         )}
 

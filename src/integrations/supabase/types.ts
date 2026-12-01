@@ -516,6 +516,7 @@ export type Database = {
           server: string
           updated_at: string
           user_id: string
+          vps_endpoint_url: string | null
         }
         ComputedFields: never
         Insert: {
@@ -530,6 +531,7 @@ export type Database = {
           server: string
           updated_at?: string
           user_id: string
+          vps_endpoint_url?: string | null
         }
         Update: {
           account_number?: string
@@ -543,6 +545,7 @@ export type Database = {
           server?: string
           updated_at?: string
           user_id?: string
+          vps_endpoint_url?: string | null
         }
         Relationships: []
       }
@@ -585,7 +588,16 @@ export type Database = {
     Enums: {
       account_type: "demo" | "live"
       app_role: "admin" | "user"
-      command_kind: "start" | "stop" | "pause" | "resume" | "update_settings"
+      command_kind:
+        | "start"
+        | "stop"
+        | "pause"
+        | "resume"
+        | "update_settings"
+        | "open_trade"
+        | "modify_trade"
+        | "close_trade"
+        | "close_all_trades"
       command_status: "pending" | "delivered" | "ack" | "failed"
       log_category:
         | "robot"
@@ -733,7 +745,17 @@ export const Constants = {
     Enums: {
       account_type: ["demo", "live"],
       app_role: ["admin", "user"],
-      command_kind: ["start", "stop", "pause", "resume", "update_settings"],
+      command_kind: [
+        "start",
+        "stop",
+        "pause",
+        "resume",
+        "update_settings",
+        "open_trade",
+        "modify_trade",
+        "close_trade",
+        "close_all_trades",
+      ],
       command_status: ["pending", "delivered", "ack", "failed"],
       log_category: [
         "robot",
