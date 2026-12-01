@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -33,6 +33,7 @@ export type Database = {
           trading_account_id: string
           vps_status: boolean
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           closed_trades_count?: number
@@ -90,6 +91,7 @@ export type Database = {
           revoked_at: string | null
           trading_account_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -126,16 +128,17 @@ export type Database = {
           actor_id: string | null
           at: string
           id: string
-          meta: Json
+          meta: NonNullable<Json>
           target_id: string | null
           target_table: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           at?: string
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           target_id?: string | null
           target_table?: string | null
         }
@@ -144,7 +147,7 @@ export type Database = {
           actor_id?: string | null
           at?: string
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           target_id?: string | null
           target_table?: string | null
         }
@@ -159,6 +162,7 @@ export type Database = {
           trading_account_id: string
           vps_ok: boolean
         }
+        ComputedFields: never
         Insert: {
           agent?: string | null
           connection_ok?: boolean
@@ -203,9 +207,10 @@ export type Database = {
           ticket: number
           trading_account_id: string
         }
+        ComputedFields: never
         Insert: {
           closed_at: string
-          duration_seconds?: number | null
+          duration_seconds?: never
           entry_price: number
           exit_price: number
           id?: string
@@ -222,7 +227,7 @@ export type Database = {
         }
         Update: {
           closed_at?: string
-          duration_seconds?: number | null
+          duration_seconds?: never
           entry_price?: number
           exit_price?: number
           id?: string
@@ -256,10 +261,11 @@ export type Database = {
           id: string
           issued_at: string
           issued_by: string | null
-          payload: Json
+          payload: NonNullable<Json>
           status: Database["public"]["Enums"]["command_status"]
           trading_account_id: string
         }
+        ComputedFields: never
         Insert: {
           acked_at?: string | null
           command: Database["public"]["Enums"]["command_kind"]
@@ -268,7 +274,7 @@ export type Database = {
           id?: string
           issued_at?: string
           issued_by?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: Database["public"]["Enums"]["command_status"]
           trading_account_id: string
         }
@@ -280,7 +286,7 @@ export type Database = {
           id?: string
           issued_at?: string
           issued_by?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: Database["public"]["Enums"]["command_status"]
           trading_account_id?: string
         }
@@ -304,6 +310,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -340,6 +347,7 @@ export type Database = {
           trading_account_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           current_profit?: number
           entry_price: number
@@ -389,6 +397,7 @@ export type Database = {
           suspended: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -413,16 +422,17 @@ export type Database = {
           id: string
           level: Database["public"]["Enums"]["log_level"]
           message: string
-          meta: Json
+          meta: NonNullable<Json>
           occurred_at: string
           trading_account_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["log_category"]
           id?: string
           level?: Database["public"]["Enums"]["log_level"]
           message: string
-          meta?: Json
+          meta?: NonNullable<Json>
           occurred_at?: string
           trading_account_id: string
         }
@@ -431,7 +441,7 @@ export type Database = {
           id?: string
           level?: Database["public"]["Enums"]["log_level"]
           message?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           occurred_at?: string
           trading_account_id?: string
         }
@@ -455,9 +465,10 @@ export type Database = {
           risk_percent: number
           state: Database["public"]["Enums"]["robot_state"]
           trading_account_id: string
-          trading_hours: Json
+          trading_hours: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allowed_symbols?: string[]
           id?: string
@@ -467,7 +478,7 @@ export type Database = {
           risk_percent?: number
           state?: Database["public"]["Enums"]["robot_state"]
           trading_account_id: string
-          trading_hours?: Json
+          trading_hours?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -479,7 +490,7 @@ export type Database = {
           risk_percent?: number
           state?: Database["public"]["Enums"]["robot_state"]
           trading_account_id?: string
-          trading_hours?: Json
+          trading_hours?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -506,6 +517,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_number: string
           account_type?: Database["public"]["Enums"]["account_type"]
@@ -541,6 +553,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -606,12 +619,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -635,11 +648,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -660,11 +673,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -685,11 +698,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -702,11 +715,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
