@@ -5,7 +5,8 @@ import { useSelectedAccount } from "@/lib/account-context";
 import { AccountPicker } from "@/components/account-picker";
 import { TradesTable } from "@/components/trades-table";
 
-export const Route = createFileRoute("/_authenticated/trades/history")({ component: HistoryTrades });
+export const Route = createFileRoute("/_authenticated/trades/history")({
+  head: () => ({ meta: [{ title: "Trade history — Prime Chopper" }, { name: "description", content: "Browse your MetaTrader trading history in Prime Chopper." }, { property: "og:title", content: "Trade history — Prime Chopper" }, { property: "og:description", content: "Browse your MetaTrader trading history in Prime Chopper." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: HistoryTrades });
 function HistoryTrades() {
   const { accounts, selected, selectedId, select } = useSelectedAccount();
   const [rows, setRows] = useState<any[]>([]);

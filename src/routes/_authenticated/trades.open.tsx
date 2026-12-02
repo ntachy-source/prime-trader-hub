@@ -12,7 +12,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { executeTrade, modifyTrade, closeTrade, closeAllTrades } from "@/lib/trade-commands.functions";
 
-export const Route = createFileRoute("/_authenticated/trades/open")({ component: OpenTrades });
+export const Route = createFileRoute("/_authenticated/trades/open")({
+  head: () => ({ meta: [{ title: "Open trades — Prime Chopper" }, { name: "description", content: "View and manage your open MetaTrader positions in Prime Chopper." }, { property: "og:title", content: "Open trades — Prime Chopper" }, { property: "og:description", content: "View and manage your open MetaTrader positions in Prime Chopper." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: OpenTrades });
 
 function OpenTrades() {
   const { accounts, selected, selectedId, select } = useSelectedAccount();

@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { money, num, duration } from "@/lib/format";
 
-export const Route = createFileRoute("/_authenticated/trades/$id")({ component: TradeDetail });
+export const Route = createFileRoute("/_authenticated/trades/$id")({
+  head: () => ({ meta: [{ title: "Trade details — Prime Chopper" }, { name: "description", content: "Review a position’s prices, profit, and duration in Prime Chopper." }, { property: "og:title", content: "Trade details — Prime Chopper" }, { property: "og:description", content: "Review a position’s prices, profit, and duration in Prime Chopper." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: TradeDetail });
 
 function TradeDetail() {
   const { id } = Route.useParams();

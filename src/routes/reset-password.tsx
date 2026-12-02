@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Reset password — Prime Chopper" }] }),
+  head: () => ({ meta: [{ title: "Reset password — Prime Chopper" }, { name: "description", content: "Set a new password for your Prime Chopper account." }, { property: "og:title", content: "Reset password — Prime Chopper" }, { property: "og:description", content: "Set a new password for your Prime Chopper account." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: ResetPasswordPage,
 });
 

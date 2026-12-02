@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 type Log = Database["public"]["Tables"]["robot_logs"]["Row"];
 
 export const Route = createFileRoute("/_authenticated/logs")({
-  head: () => ({ meta: [{ title: "Robot logs — Prime Chopper" }] }),
+  head: () => ({ meta: [{ title: "Robot logs — Prime Chopper" }, { name: "description", content: "Review robot activity and bridge connection logs in Prime Chopper." }, { property: "og:title", content: "Robot logs — Prime Chopper" }, { property: "og:description", content: "Review robot activity and bridge connection logs in Prime Chopper." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Logs,
 });
 

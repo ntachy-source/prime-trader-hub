@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -87,8 +88,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Prime Chopper — MT4/MT5 Robot Command Center" },
       { name: "twitter:description", content: "Prime Chopper is a premium fintech dashboard for monitoring and controlling your MetaTrader 4/5 Expert Advisor running on a Windows VPS." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b78a47a3-33d1-4f2b-9186-ad90c8cea501/id-preview-a87fbff2--a8046693-0c8e-45bf-8f4d-dcc1a79b2549.lovable.app-1784281121286.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b78a47a3-33d1-4f2b-9186-ad90c8cea501/id-preview-a87fbff2--a8046693-0c8e-45bf-8f4d-dcc1a79b2549.lovable.app-1784281121286.png" },
       { name: "theme-color", content: "#0F1420" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
@@ -134,6 +133,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <Toaster />
     </QueryClientProvider>
   );
 }

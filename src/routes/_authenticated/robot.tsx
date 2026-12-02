@@ -16,7 +16,7 @@ import { issueCommand } from "@/lib/commands.functions";
 type Settings = Database["public"]["Tables"]["robot_settings"]["Row"];
 
 export const Route = createFileRoute("/_authenticated/robot")({
-  head: () => ({ meta: [{ title: "Robot control — Prime Chopper" }] }),
+  head: () => ({ meta: [{ title: "Robot control — Prime Chopper" }, { name: "description", content: "Manage your MetaTrader robot commands and risk settings with Prime Chopper." }, { property: "og:title", content: "Robot control — Prime Chopper" }, { property: "og:description", content: "Manage your MetaTrader robot commands and risk settings with Prime Chopper." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: RobotPage,
 });
 

@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-r
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/trades")({
-  head: () => ({ meta: [{ title: "Trades — Prime Chopper" }] }),
+  head: () => ({ meta: [{ title: "Trades — Prime Chopper" }, { name: "description", content: "Review your MetaTrader positions and trading activity in Prime Chopper." }, { property: "og:title", content: "Trades — Prime Chopper" }, { property: "og:description", content: "Review your MetaTrader positions and trading activity in Prime Chopper." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: TradesLayout,
 });
 

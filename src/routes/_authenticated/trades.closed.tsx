@@ -5,7 +5,8 @@ import { useSelectedAccount } from "@/lib/account-context";
 import { AccountPicker } from "@/components/account-picker";
 import { TradesTable } from "@/components/trades-table";
 
-export const Route = createFileRoute("/_authenticated/trades/closed")({ component: ClosedTrades });
+export const Route = createFileRoute("/_authenticated/trades/closed")({
+  head: () => ({ meta: [{ title: "Closed trades — Prime Chopper" }, { name: "description", content: "Review closed MetaTrader positions and realized profit in Prime Chopper." }, { property: "og:title", content: "Closed trades — Prime Chopper" }, { property: "og:description", content: "Review closed MetaTrader positions and realized profit in Prime Chopper." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: ClosedTrades });
 function ClosedTrades() {
   const { accounts, selected, selectedId, select } = useSelectedAccount();
   const [rows, setRows] = useState<any[]>([]);

@@ -13,7 +13,7 @@ type Snap = Database["public"]["Tables"]["account_snapshots"]["Row"];
 type Heartbeat = Database["public"]["Tables"]["bridge_heartbeats"]["Row"];
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard — Prime Chopper" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — Prime Chopper" }, { name: "description", content: "View account balance, equity, profit, drawdown, and VPS connection status in Prime Chopper." }, { property: "og:title", content: "Dashboard — Prime Chopper" }, { property: "og:description", content: "View account balance, equity, profit, drawdown, and VPS connection status in Prime Chopper." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Dashboard,
 });
 

@@ -16,7 +16,7 @@ const authSearchSchema = z.object({
 
 export const Route = createFileRoute("/auth")({
   validateSearch: authSearchSchema,
-  head: () => ({ meta: [{ title: "Sign in — Prime Chopper" }] }),
+  head: () => ({ meta: [{ title: "Sign in — Prime Chopper" }, { name: "description", content: "Sign in to your Prime Chopper account to manage trading accounts and your VPS bridge." }, { property: "og:title", content: "Sign in — Prime Chopper" }, { property: "og:description", content: "Sign in to your Prime Chopper account to manage trading accounts and your VPS bridge." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: AuthPage,
 });
 

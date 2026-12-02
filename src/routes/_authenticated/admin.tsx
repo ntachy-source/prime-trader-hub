@@ -5,7 +5,7 @@ import { EmptyState } from "@/components/empty-state";
 import { relTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin — Prime Chopper" }] }),
+  head: () => ({ meta: [{ title: "Admin — Prime Chopper" }, { name: "description", content: "Manage Prime Chopper users and monitor trading-account bridge activity." }, { property: "og:title", content: "Admin — Prime Chopper" }, { property: "og:description", content: "Manage Prime Chopper users and monitor trading-account bridge activity." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: AdminPage,
 });
 

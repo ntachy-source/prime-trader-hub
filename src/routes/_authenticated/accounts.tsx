@@ -16,7 +16,7 @@ type Account = Database["public"]["Tables"]["trading_accounts"]["Row"];
 type ApiKey = Database["public"]["Tables"]["api_keys"]["Row"];
 
 export const Route = createFileRoute("/_authenticated/accounts")({
-  head: () => ({ meta: [{ title: "Accounts & API keys — Prime Chopper" }] }),
+  head: () => ({ meta: [{ title: "Accounts & API keys — Prime Chopper" }, { name: "description", content: "Manage your MetaTrader accounts and secure Prime Chopper Bridge API keys." }, { property: "og:title", content: "Accounts & API keys — Prime Chopper" }, { property: "og:description", content: "Manage your MetaTrader accounts and secure Prime Chopper Bridge API keys." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: AccountsPage,
 });
 
@@ -25,15 +25,19 @@ function AccountsPage() {
   const [keys, setKeys] = useState<ApiKey[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [newKey, setNewKey] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const create = useServerFn(createTradingAccount);
   const issue = useServerFn(issueApiKey);
   const revoke = useServerFn(revokeApiKey);
 
   async function refresh() {
-    const { data } = await supabase.from("trading_accounts").select("*").order("created_at");
+    const { data, error } = await supabase.from("trading_accounts").select("*").order("created_at");
+    if (error) { toast.error(error.message); return; }
     setAccounts(data ?? []);
-    if (!selectedId && data && data.length) setSelectedId(data[0].id);
+    const first = data?.[0];
+    if (!selectedId && first) setSelectedId(first.id);
   }
   useEffect(() => { refresh(); }, []);
   useEffect(() => {
@@ -43,9 +47,13 @@ function AccountsPage() {
 
   async function addAccount(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    if (saving) return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    setSaving(true);
+    setSaveError(null);
     try {
-      await create({ data: {
+      const account = await create({ data: {
         label: String(f.get("label") ?? ""),
         mt_version: String(f.get("mt_version") ?? "mt5") as "mt4"|"mt5",
         broker: String(f.get("broker") ?? ""),
@@ -55,10 +63,19 @@ function AccountsPage() {
         currency: String(f.get("currency") ?? "USD"),
         vps_endpoint_url: String(f.get("vps_endpoint_url") ?? ""),
       } });
+      setAccounts((current) => [...current, account]);
+      setSelectedId(account.id);
+      setKeys([]);
+      setNewKey(null);
+      form.reset();
       toast.success("Trading account added");
-      (e.currentTarget as HTMLFormElement).reset();
-      refresh();
-    } catch (err) { toast.error(err instanceof Error ? err.message : "Failed"); }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Could not add your account. Please try again.";
+      setSaveError(message);
+      toast.error(message);
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function makeKey() {
@@ -114,7 +131,8 @@ function AccountsPage() {
           <Field name="account_number" label="Account number" placeholder="12345678" required />
           <Field name="currency" label="Currency" placeholder="USD" defaultValue="USD" />
           <Field name="vps_endpoint_url" label="VPS API endpoint (optional)" placeholder="https://vps.yourdomain.com" type="url" />
-          <div className="sm:col-span-2 lg:col-span-3 flex justify-end"><Button type="submit">Add account</Button></div>
+          {saveError && <p role="alert" className="sm:col-span-2 lg:col-span-3 text-sm text-destructive">{saveError}</p>}
+          <div className="sm:col-span-2 lg:col-span-3 flex justify-end"><Button type="submit" disabled={saving} aria-busy={saving}>{saving ? "Adding account…" : "Add account"}</Button></div>
         </form>
       </section>
 
@@ -173,8 +191,8 @@ function AccountsPage() {
 function Field({ name, label, ...rest }: { name: string; label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>
-      <Label>{label}</Label>
-      <Input name={name} className="mt-1" {...rest} />
+      <Label htmlFor={name}>{label}</Label>
+      <Input id={name} name={name} className="mt-1" {...rest} />
     </div>
   );
 }

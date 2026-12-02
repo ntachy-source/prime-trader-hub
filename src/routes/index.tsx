@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "Prime Chopper — MT4/MT5 Command Center" }, { name: "description", content: "Monitor your MetaTrader accounts, positions, and robot controls with Prime Chopper." }, { property: "og:title", content: "Prime Chopper — MT4/MT5 Command Center" }, { property: "og:description", content: "Monitor your MetaTrader accounts, positions, and robot controls with Prime Chopper." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Index,
 });
 

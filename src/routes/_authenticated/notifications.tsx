@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 type N = Database["public"]["Tables"]["notifications"]["Row"];
 
 export const Route = createFileRoute("/_authenticated/notifications")({
-  head: () => ({ meta: [{ title: "Notifications — Prime Chopper" }] }),
+  head: () => ({ meta: [{ title: "Notifications — Prime Chopper" }, { name: "description", content: "Review your Prime Chopper trading alerts and account notifications." }, { property: "og:title", content: "Notifications — Prime Chopper" }, { property: "og:description", content: "Review your Prime Chopper trading alerts and account notifications." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Notifications,
 });
 

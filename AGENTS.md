@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Mount the shared toast presenter once in the root so account actions show success and failure feedback.
+- Capture form elements before awaiting submissions; React clears event.currentTarget after the handler yields.
